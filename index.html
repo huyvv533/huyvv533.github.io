@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huy Vu (huyvv533) — Systems, EDA &amp; TypeScript Engineering</title>
+  <meta name="description" content="Open-source CLI security scanners, RS-274X PCB Gerber diff engines, Chrome Manifest V3 extensions, and deterministic web systems by Huy Vu (huyvv533)." />
+  <meta property="og:title" content="Huy Vu (huyvv533) — Systems, EDA &amp; TypeScript Engineering" />
+  <meta property="og:description" content="Zero-dependency developer tools, PCB/EDA analyzers, MCP security firewalls, and local-first browser extensions with live interactive sandboxes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://huyvv533.github.io/" />
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent-azure: #0284c7;
+      --accent-azure-bright: #0ea5e9;
+      --accent-gold: #f59e0b;
+      --accent-gold-soft: #fef3c7;
+      --accent-emerald: #10b981;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 38px -14px rgba(2, 132, 199, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(920px 420px at 12% -6%, rgba(14, 165, 233, 0.12), transparent 65%),
+        radial-gradient(760px 380px at 88% 0%, rgba(245, 158, 11, 0.11), transparent 60%);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-azure);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-azure), var(--accent-gold));
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 180ms var(--ease-spring);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-azure);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 5rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      margin: 0 0 1.6rem;
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring), border-color 200ms var(--ease-spring);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-azure), var(--accent-azure-bright));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .telemetry-panel {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.45rem;
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(var(--bg-surface), var(--bg-surface)),
+        linear-gradient(135deg, var(--accent-azure-bright), var(--accent-gold));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: var(--shadow-card);
+    }
+
+    .telemetry-title {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .metric-box {
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-bar h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Choice cards / filter chips: never change border-width, padding, or font-weight on selection */
+    .filter-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-spring), box-shadow 180ms var(--ease-spring), color 180ms var(--ease-spring);
+    }
+
+    .filter-chip input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+
+    .filter-chip .check-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background-color 180ms var(--ease-spring), transform 180ms var(--ease-spring);
+    }
+
+    .filter-chip:has(> :checked) {
+      border-color: var(--accent-azure);
+      color: var(--ink-primary);
+      box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.25);
+    }
+
+    .filter-chip:has(> :checked) .check-dot {
+      background: var(--accent-gold);
+      transform: scale(1.25);
+    }
+
+    .filter-chip:has(> :focus-visible) {
+      outline: 2px solid var(--accent-azure);
+      outline-offset: 2px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Semantic <article class="project-card"> with container query & subgrid alignment */
+    article.project-card {
+      container-type: inline-size;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 0.85rem;
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring), border-color 220ms var(--ease-spring);
+    }
+
+    article.project-card[hidden] {
+      display: none;
+    }
+
+    article.project-card:has(a.card-link) {
+      position: relative;
+    }
+
+    article.project-card a.card-link {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    article.project-card a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+    }
+
+    article.project-card a.card-link:focus-visible {
+      outline: none;
+    }
+
+    article.project-card:has(a.card-link:focus-visible) {
+      outline: 2px solid var(--accent-azure);
+      outline-offset: 3px;
+    }
+
+    article.project-card:has(a.card-link:hover) {
+      transform: translateY(-3px);
+      border-color: rgba(2, 132, 199, 0.4);
+      box-shadow: var(--shadow-hover);
+    }
+
+    article.project-card a:not(.card-link),
+    article.project-card button {
+      position: relative;
+      z-index: 1;
+    }
+
+    article.project-card header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.16rem 0.58rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      background: #f0f9ff;
+      color: var(--accent-azure);
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-gold {
+      background: var(--accent-gold-soft);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    article.project-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    article.project-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    article.project-card footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+    }
+
+    @container (max-width: 340px) {
+      article.project-card footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .chip-btn {
+      appearance: none;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      border-radius: 8px;
+      padding: 0.34rem 0.68rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 160ms var(--ease-spring), color 160ms var(--ease-spring);
+    }
+
+    .chip-btn:hover,
+    .chip-btn:focus-visible {
+      border-color: var(--accent-azure);
+      color: var(--accent-azure);
+    }
+
+    .writing-section {
+      margin-top: 3.5rem;
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .writing-section h2 {
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+    }
+
+    .writing-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .writing-list li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .writing-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .writing-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Native modal dialog + overscroll containment without mutating root overflow */
+    dialog#spec-dialog {
+      max-width: 580px;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dialog-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .spec-code {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin: 0.9rem 0;
+    }
+
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">HV</span>
+        <span>Huy Vu · huyvv533</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Open Source &amp; Demos</a>
+        <a href="#writing">Technical Articles</a>
+        <a href="https://github.com/huyvv533" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://dev.to/huyvv533" target="_blank" rel="noopener">Dev.to</a>
+        <a href="https://vuvanhuy.substack.com" target="_blank" rel="noopener">Substack</a>
+        <a href="https://x.com/kraltime58" target="_blank" rel="noopener">@kraltime58</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open-Source Systems · EDA Geometry · AI Tooling Security</span>
+        </div>
+        <h1 id="hero-heading">Deterministic Developer Tools &amp; Local-First Web Systems.</h1>
+        <p class="hero-lead">
+          I build zero-dependency TypeScript &amp; systems tools—ranging from RS-274X PCB Gerber geometric diff engines and Model Context Protocol (MCP) security firewalls to local-first Chrome Manifest V3 extensions. Every tool below runs live in your browser with automated test verification.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://github.com/huyvv533" target="_blank" rel="noopener">Explore GitHub (@huyvv533)</a>
+          <a class="btn-secondary" href="#projects">Try 11 Live Browser Demos</a>
+        </div>
+      </div>
+
+      <aside class="telemetry-panel" aria-label="Engineering summary">
+        <p class="telemetry-title">Verification &amp; Release Footprint</p>
+        <div class="metric-grid">
+          <div class="metric-box">
+            <span class="metric-value">11</span>
+            <span class="metric-label">Shipped OSS Repos &amp; Web Sandboxes</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">0 deps</span>
+            <span class="metric-label">Runtime Dependencies in Core Libraries</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">350+</span>
+            <span class="metric-label">Automated Unit &amp; Property-Based Checks</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">MIT</span>
+            <span class="metric-label">Permissive Open-Source Releases (v1.0.0)</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="filter-bar">
+        <h2 id="projects-heading">Shipped Tools &amp; Interactive Sandboxes</h2>
+        <fieldset class="filter-group" aria-label="Filter projects by category">
+          <label class="filter-chip">
+            <input type="radio" name="category" value="all" checked />
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>All (11)</span>
+          </label>
+          <label class="filter-chip">
+            <input type="radio" name="category" value="cli" />
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>CLI &amp; Security (4)</span>
+          </label>
+          <label class="filter-chip">
+            <input type="radio" name="category" value="extension" />
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Chrome MV3 (2)</span>
+          </label>
+          <label class="filter-chip">
+            <input type="radio" name="category" value="systems" />
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Interactive Systems (5)</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <article class="project-card" data-cat="cli">
+          <header>
+            <div class="card-meta">
+              <span class="badge">AI Security · CLI</span>
+              <span>MIT · v1.0.0</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/mcp-token-xray/" target="_blank" rel="noopener">MCP Token X-Ray</a></h3>
+          </header>
+          <p>Zero-dependency Model Context Protocol context-token profiler, invisible Unicode tool-poisoning firewall (MCP-001..005), cross-server shadowing detector, and lossless JSON Schema slimmer.</p>
+          <footer>
+            <span>0 runtime deps · Node 20/22</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="mcp-token-xray">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/mcp-token-xray" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="cli">
+          <header>
+            <div class="card-meta">
+              <span class="badge">EDA / PCB · SVG</span>
+              <span>MIT · v1.0.0</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/gerber-xray-diff/" target="_blank" rel="noopener">Gerber X-Ray Diff</a></h3>
+          </header>
+          <p>RS-274X Extended PCB Gerber parser, micron-precision aperture &amp; track geometric diff engine, and interactive dual-board X-Ray SVG overlay viewer.</p>
+          <footer>
+            <span>RS-274X · CLI + SDK + Web</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="gerber-xray-diff">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/gerber-xray-diff" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="cli">
+          <header>
+            <div class="card-meta">
+              <span class="badge">DevSecOps · SARIF</span>
+              <span>MIT · v1.0.0</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/envshield/" target="_blank" rel="noopener">EnvShield</a></h3>
+          </header>
+          <p>Local-first .env and config secret scanner combining structural token signatures, Shannon entropy thresholds, OASIS SARIF 2.1.0 CI reporting, and safe .env.example generation.</p>
+          <footer>
+            <span>SARIF 2.1.0 · Zero Telemetry</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="envshield">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/envshield" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="cli">
+          <header>
+            <div class="card-meta">
+              <span class="badge">Data Recovery · UTF-8</span>
+              <span>MIT · v1.0.0</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/mojibake-surgeon/" target="_blank" rel="noopener">Mojibake Surgeon</a></h3>
+          </header>
+          <p>Multi-hop byte-transcoding graph solver repairing double-encoded UTF-8, Windows-1252, Latin-1, and CP1258 Vietnamese/multilingual CSVs and SQL dumps with NFD → NFC normalization.</p>
+          <footer>
+            <span>Beam-Search Byte Graph</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="mojibake-surgeon">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/mojibake-surgeon" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="extension">
+          <header>
+            <div class="card-meta">
+              <span class="badge badge-gold">Chrome MV3 Side Panel</span>
+              <span>14/14 TDD</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/stylemint/" target="_blank" rel="noopener">StyleMint</a></h3>
+          </header>
+          <p>Local-first Chrome Side Panel inspector converting live DOM elements into clean minimal CSS, Tailwind v4 utilities, and structured design tokens in one click.</p>
+          <footer>
+            <span>Manifest V3 · Local-First</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/stylemint" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="extension">
+          <header>
+            <div class="card-meta">
+              <span class="badge badge-gold">Chrome MV3 Side Panel</span>
+              <span>OWASP CSV Safe</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/tablemint/" target="_blank" rel="noopener">TableMint</a></h3>
+          </header>
+          <p>Zero-dependency web table and repeating DOM card extractor generating native OOXML .xlsx spreadsheets, Markdown, and formula-injection-hardened CSV/TSV exports.</p>
+          <footer>
+            <span>Native .xlsx · Colspan/Rowspan</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/tablemint" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">Agentic Web Protocol</span>
+              <span>18/18 Checks</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/kindred-loop/" target="_blank" rel="noopener">KindredLoop</a></h3>
+          </header>
+          <p>Safety-gated neighborhood family gear exchange built on multi-agent protocol discovery, recall-hazard screening, and privacy-bounded handoff negotiation.</p>
+          <footer>
+            <span>Neuro-SAN · MIT</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/kindred-loop" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">120Hz Canvas · Mulberry32</span>
+              <span>8/8 Vitest</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/skyward-nine/" target="_blank" rel="noopener">Skyward Nine: Booth Blitz</a></h3>
+          </header>
+          <p>Deterministic 60-second esports reflex combine and 1v1 single-keyboard arena featuring swept segment collision physics and zero-dependency Web Audio synthesis.</p>
+          <footer>
+            <span>83 KB Gzipped · Offline Ready</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/skyward-nine" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">EPA WARM v16</span>
+              <span>7/7 Vitest</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/binwise-orbit/" target="_blank" rel="noopener">BinWise Orbit</a></h3>
+          </header>
+          <p>Municipal multi-layer packaging decomposer, household pantry food-rescue planner, and MRF bale contamination threshold simulator.</p>
+          <footer>
+            <span>CO2e Accounting · Local-First</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/binwise-orbit" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">Property-Based Testing</span>
+              <span>300+ fast-check</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/hypercard-lazarus/" target="_blank" rel="noopener">HyperCard Lazarus</a></h3>
+          </header>
+          <p>1987 Apple HyperCard &amp; HyperTalk resurrected in the browser with 1-bit Atkinson dithering, AST script execution, and property-based parser invariants.</p>
+          <footer>
+            <span>HyperTalk AST · Web Runtime</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/hypercard-lazarus" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">Reddit Devvit Web</span>
+              <span>Daily Puzzle</span>
+            </div>
+            <h3><a class="card-link" href="https://www.reddit.com/r/PrismPulseGame/comments/1y72mjf/prism_pulse_331_20261127_can_you_hit_par_8/" target="_blank" rel="noopener">Prism Pulse</a></h3>
+          </header>
+          <p>Deterministic daily 5x5 optical beam-splitting and additive RGB chromatic fusion puzzle running natively inside Reddit posts with per-post leaderboards.</p>
+          <footer>
+            <span>Devvit v0.0.2 · Redis Backed</span>
+            <div class="footer-actions">
+              <a class="chip-btn" href="https://github.com/huyvv533/prism-pulse" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section id="writing" class="writing-section" aria-labelledby="writing-heading">
+      <h2 id="writing-heading">Selected Engineering Deep-Dives</h2>
+      <ul class="writing-list">
+        <li>
+          <a href="https://dev.to/huyvv533/i-built-tablemint-a-zero-dependency-chrome-side-panel-that-exports-web-tables-div-card-lists-to-2ii0" target="_blank" rel="noopener">Building TableMint: Zero-Dependency OOXML .xlsx Generation &amp; CSV Formula-Injection Hardening in Chrome MV3</a>
+          <span class="writing-tag">Dev.to · Browser Engineering</span>
+        </li>
+        <li>
+          <a href="https://dev.to/huyvv533/i-built-stylemint-a-local-first-chrome-side-panel-to-inspect-clean-css-tailwind-v4-ai-ui-164l" target="_blank" rel="noopener">Building StyleMint: Local-First Computed CSS Pruning &amp; Tailwind v4 Token Mapping</a>
+          <span class="writing-tag">Dev.to · CSS &amp; Design Systems</span>
+        </li>
+        <li>
+          <a href="https://vuvanhuy.substack.com/p/borderless-money-without-the-friction" target="_blank" rel="noopener">Borderless Money Without the Friction: Cross-Border Settlement &amp; Stablecoin Treasury Architecture</a>
+          <span class="writing-tag">Substack · Fintech Research</span>
+        </li>
+        <li>
+          <a href="https://vuvanhuy.substack.com/p/stop-getting-stranded-with-zero-native" target="_blank" rel="noopener">Gas-Abstracted Stablecoin Transfers &amp; Cross-Chain Liquidity Routing</a>
+          <span class="writing-tag">Substack · Protocol Analysis</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="spec-dialog" closedby="any" aria-labelledby="spec-title">
+    <div class="dialog-header">
+      <h3 id="spec-title">Architecture &amp; CLI Quickstart</h3>
+      <button type="button" class="chip-btn" commandfor="spec-dialog" command="close" id="spec-close-btn">Close</button>
+    </div>
+    <p id="spec-desc"></p>
+    <pre class="spec-code"><code id="spec-cmd"></code></pre>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>© 2026 Huy Vu (@huyvv533) · Open-Source MIT Tooling</span>
+    <span>Vietnam · <a href="https://github.com/huyvv533">github.com/huyvv533</a></span>
+  </footer>
+
+  <script type="module">
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      import('https://esm.run/invokers-polyfill');
+    }
+
+    const SPECS = {
+      'mcp-token-xray': {
+        title: 'MCP Token X-Ray — Security & Context Profiler',
+        desc: 'Audits Model Context Protocol tool manifests for hidden prompt-injection / bidi Unicode smuggling (MCP-001..MCP-005), measures per-tool token overhead, and slims verbose JSON Schemas losslessly.',
+        cmd: 'git clone https://github.com/huyvv533/mcp-token-xray.git\ncd mcp-token-xray && npm test\nnode bin/mcp-token-xray.mjs audit examples/sample-mcp-config.json'
+      },
+      'gerber-xray-diff': {
+        title: 'Gerber X-Ray Diff — RS-274X PCB Geometric Diff',
+        desc: 'Parses RS-274X aperture macros, tracks, arcs, and regions in pure TypeScript to compute micron-accurate board revision diffs and render interactive X-Ray SVG overlays.',
+        cmd: 'git clone https://github.com/huyvv533/gerber-xray-diff.git\ncd gerber-xray-diff && npm test\nnode bin/gerber-xray-diff.mjs revA.gbr revB.gbr --out diff.svg'
+      },
+      'envshield': {
+        title: 'EnvShield — Secret Scanner & OASIS SARIF 2.1.0 Exporter',
+        desc: 'Detects leaked API keys, high-entropy credentials, and unmasked secrets across .env and config files locally, outputting GitHub Code Scanning compatible SARIF 2.1.0 reports.',
+        cmd: 'git clone https://github.com/huyvv533/envshield.git\ncd envshield && npm test\nnode bin/envshield.mjs scan . --format sarif'
+      },
+      'mojibake-surgeon': {
+        title: 'Mojibake Surgeon — Multi-Hop Byte Graph Decoder',
+        desc: 'Reconstructs corrupted UTF-8 / Windows-1252 / Latin-1 / CP1258 text streams using scored beam search over inverse byte-transcoding edges and Unicode NFC normalization.',
+        cmd: 'git clone https://github.com/huyvv533/mojibake-surgeon.git\ncd mojibake-surgeon && npm test\nnode bin/mojibake-surgeon.mjs repair broken.csv --out clean.csv'
+      }
+    };
+
+    const radios = document.querySelectorAll('input[name="category"]');
+    const cards = document.querySelectorAll('article.project-card');
+    for (const radio of radios) {
+      radio.addEventListener('change', () => {
+        const cat = radio.value;
+        for (const card of cards) {
+          card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+        }
+      });
+    }
+
+    const dialog = document.getElementById('spec-dialog');
+    const titleEl = document.getElementById('spec-title');
+    const descEl = document.getElementById('spec-desc');
+    const cmdEl = document.getElementById('spec-cmd');
+
+    for (const btn of document.querySelectorAll('button[data-spec]')) {
+      btn.addEventListener('click', () => {
+        const info = SPECS[btn.dataset.spec];
+        if (!info) return;
+        titleEl.textContent = info.title;
+        descEl.textContent = info.desc;
+        cmdEl.textContent = info.cmd;
+        dialog.showModal();
+      });
+    }
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        dialog.close();
+      });
+    }
+  </script>
+</body>
+</html>
