@@ -627,7 +627,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://github.com/huyvv533" target="_blank" rel="noopener">Explore GitHub (@huyvv533)</a>
-          <a class="btn-secondary" href="#projects">Try 11 Live Browser Demos</a>
+          <a class="btn-secondary" href="#projects">Try 12 Live Browser Demos</a>
         </div>
       </div>
 
@@ -635,7 +635,7 @@
         <p class="telemetry-title">Verification &amp; Release Footprint</p>
         <div class="metric-grid">
           <div class="metric-box">
-            <span class="metric-value">11</span>
+            <span class="metric-value">12</span>
             <span class="metric-label">Shipped OSS Repos &amp; Web Sandboxes</span>
           </div>
           <div class="metric-box">
@@ -661,12 +661,12 @@
           <label class="filter-chip">
             <input type="radio" name="category" value="all" checked />
             <span class="check-dot" aria-hidden="true"></span>
-            <span>All (11)</span>
+            <span>All (12)</span>
           </label>
           <label class="filter-chip">
             <input type="radio" name="category" value="cli" />
             <span class="check-dot" aria-hidden="true"></span>
-            <span>CLI &amp; Security (4)</span>
+            <span>CLI &amp; Security (5)</span>
           </label>
           <label class="filter-chip">
             <input type="radio" name="category" value="extension" />
@@ -682,6 +682,24 @@
       </div>
 
       <div class="projects-grid" id="projects-grid">
+        <article class="project-card" data-cat="cli">
+          <header>
+            <div class="card-meta">
+              <span class="badge">CI/CD Supply-Chain · Action</span>
+              <span>MIT · v1.0.0</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/actions-aegis/" target="_blank" rel="noopener">Actions Aegis</a></h3>
+          </header>
+          <p>Zero-dependency GitHub Actions security compiler, multi-hop ${{ }} taint-flow engine (AEGIS-001..014), lossless SHA-pinning &amp; env-wrapping codemod auto-hardener, and SARIF 2.1.0 exporter.</p>
+          <footer>
+            <span>0 deps · CLI + Action + Web</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="actions-aegis">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/actions-aegis" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
         <article class="project-card" data-cat="cli">
           <header>
             <div class="card-meta">
@@ -922,6 +940,11 @@
     }
 
     const SPECS = {
+      'actions-aegis': {
+        title: 'Actions Aegis — CI/CD Supply-Chain Security Compiler',
+        desc: 'Zero-dependency GitHub Actions AST compiler, multi-hop ${{ }} taint analyzer across GITHUB_OUTPUT and job needs, lossless auto-hardening codemod engine, DAG runner cost estimator, and reusable GitHub Action.',
+        cmd: 'git clone https://github.com/huyvv533/actions-aegis.git\ncd actions-aegis && npm test\nnode bin/actions-aegis.mjs scan .github/workflows --diff'
+      },
       'mcp-token-xray': {
         title: 'MCP Token X-Ray — Security & Context Profiler',
         desc: 'Audits Model Context Protocol tool manifests for hidden prompt-injection / bidi Unicode smuggling (MCP-001..MCP-005), measures per-tool token overhead, and slims verbose JSON Schemas losslessly.',
