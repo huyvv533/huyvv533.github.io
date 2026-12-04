@@ -9,6 +9,26 @@
   <meta property="og:description" content="Zero-dependency developer tools, PCB/EDA analyzers, MCP security firewalls, and local-first browser extensions with live interactive sandboxes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://huyvv533.github.io/" />
+  <link rel="canonical" href="https://huyvv533.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://huyvv533.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Huy Vu",
+      "alternateName": "huyvv533",
+      "url": "https://huyvv533.github.io/",
+      "sameAs": [
+        "https://github.com/huyvv533",
+        "https://dev.to/huyvv533",
+        "https://vuvanhuy.substack.com",
+        "https://www.youtube.com/@huyvv533"
+      ]
+    }
+  }
+  </script>
   <style>
     :root {
       --bg-canvas: #f8fafc;
@@ -627,7 +647,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://github.com/huyvv533" target="_blank" rel="noopener">Explore GitHub (@huyvv533)</a>
-          <a class="btn-secondary" href="#projects">Try 12 Live Browser Demos</a>
+          <a class="btn-secondary" href="#projects">Try 14 Live Browser Demos</a>
         </div>
       </div>
 
@@ -635,7 +655,7 @@
         <p class="telemetry-title">Verification &amp; Release Footprint</p>
         <div class="metric-grid">
           <div class="metric-box">
-            <span class="metric-value">12</span>
+            <span class="metric-value">14</span>
             <span class="metric-label">Shipped OSS Repos &amp; Web Sandboxes</span>
           </div>
           <div class="metric-box">
@@ -643,12 +663,12 @@
             <span class="metric-label">Runtime Dependencies in Core Libraries</span>
           </div>
           <div class="metric-box">
-            <span class="metric-value">350+</span>
+            <span class="metric-value">400+</span>
             <span class="metric-label">Automated Unit &amp; Property-Based Checks</span>
           </div>
           <div class="metric-box">
             <span class="metric-value">MIT</span>
-            <span class="metric-label">Permissive Open-Source Releases (v1.0.0)</span>
+            <span class="metric-label">Permissive Open-Source Releases (v1.1.0)</span>
           </div>
         </div>
       </aside>
@@ -661,7 +681,7 @@
           <label class="filter-chip">
             <input type="radio" name="category" value="all" checked />
             <span class="check-dot" aria-hidden="true"></span>
-            <span>All (12)</span>
+            <span>All (14)</span>
           </label>
           <label class="filter-chip">
             <input type="radio" name="category" value="cli" />
@@ -676,7 +696,7 @@
           <label class="filter-chip">
             <input type="radio" name="category" value="systems" />
             <span class="check-dot" aria-hidden="true"></span>
-            <span>Interactive Systems (5)</span>
+            <span>Interactive Systems (7)</span>
           </label>
         </fieldset>
       </div>
@@ -686,11 +706,11 @@
           <header>
             <div class="card-meta">
               <span class="badge">CI/CD Supply-Chain · Action</span>
-              <span>MIT · v1.0.0</span>
+              <span>MIT · v1.1.0</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/actions-aegis/" target="_blank" rel="noopener">Actions Aegis</a></h3>
           </header>
-          <p>Zero-dependency GitHub Actions security compiler, multi-hop ${{ }} taint-flow engine (AEGIS-001..014), lossless SHA-pinning &amp; env-wrapping codemod auto-hardener, and SARIF 2.1.0 exporter.</p>
+          <p>Zero-dependency GitHub Actions security compiler, multi-hop ${{ }} taint-flow engine (AEGIS-001..016), container digest &amp; github-script checks, lossless codemod auto-hardener, and SARIF 2.1.0 exporter.</p>
           <footer>
             <span>0 deps · CLI + Action + Web</span>
             <div class="footer-actions">
@@ -704,13 +724,13 @@
           <header>
             <div class="card-meta">
               <span class="badge">AI Security · CLI</span>
-              <span>MIT · v1.0.0</span>
+              <span>MIT · v1.1.0</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/mcp-token-xray/" target="_blank" rel="noopener">MCP Token X-Ray</a></h3>
           </header>
-          <p>Zero-dependency Model Context Protocol context-token profiler, invisible Unicode tool-poisoning firewall (MCP-001..005), cross-server shadowing detector, and lossless JSON Schema slimmer.</p>
+          <p>Zero-dependency Model Context Protocol context-token profiler, Unicode tool-poisoning &amp; SSRF/exec firewall (MCP-001..007), OASIS SARIF 2.1.0 reporter, and lossless JSON Schema slimmer.</p>
           <footer>
-            <span>0 runtime deps · Node 20/22</span>
+            <span>0 runtime deps · SARIF 2.1.0</span>
             <div class="footer-actions">
               <button type="button" class="chip-btn" data-spec="mcp-token-xray">Spec</button>
               <a class="chip-btn" href="https://github.com/huyvv533/mcp-token-xray" target="_blank" rel="noopener">GitHub</a>
@@ -722,11 +742,11 @@
           <header>
             <div class="card-meta">
               <span class="badge">EDA / PCB · SVG</span>
-              <span>MIT · v1.0.0</span>
+              <span>MIT · v1.1.0</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/gerber-xray-diff/" target="_blank" rel="noopener">Gerber X-Ray Diff</a></h3>
           </header>
-          <p>RS-274X Extended PCB Gerber parser, micron-precision aperture &amp; track geometric diff engine, and interactive dual-board X-Ray SVG overlay viewer.</p>
+          <p>RS-274X Extended PCB Gerber parser (flashes, polygon pads, G02/G03 circular arcs, copper pours), micron geometric diff engine, layer track stats, and interactive X-Ray SVG viewer.</p>
           <footer>
             <span>RS-274X · CLI + SDK + Web</span>
             <div class="footer-actions">
@@ -740,11 +760,11 @@
           <header>
             <div class="card-meta">
               <span class="badge">DevSecOps · SARIF</span>
-              <span>MIT · v1.0.0</span>
+              <span>MIT · v1.1.0</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/envshield/" target="_blank" rel="noopener">EnvShield</a></h3>
           </header>
-          <p>Local-first .env and config secret scanner combining structural token signatures, Shannon entropy thresholds, OASIS SARIF 2.1.0 CI reporting, and safe .env.example generation.</p>
+          <p>Local-first .env and config secret scanner with 20+ credential signatures, Shannon entropy thresholds, inline suppressions, in-place secret masking, and OASIS SARIF 2.1.0 reporting.</p>
           <footer>
             <span>SARIF 2.1.0 · Zero Telemetry</span>
             <div class="footer-actions">
@@ -758,13 +778,13 @@
           <header>
             <div class="card-meta">
               <span class="badge">Data Recovery · UTF-8</span>
-              <span>MIT · v1.0.0</span>
+              <span>MIT · v1.1.0</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/mojibake-surgeon/" target="_blank" rel="noopener">Mojibake Surgeon</a></h3>
           </header>
-          <p>Multi-hop byte-transcoding graph solver repairing double-encoded UTF-8, Windows-1252, Latin-1, and CP1258 Vietnamese/multilingual CSVs and SQL dumps with NFD → NFC normalization.</p>
+          <p>Multi-hop byte-transcoding graph solver repairing corrupted UTF-8, Windows-1252, Latin-1, and CP1258 RFC-4180 CSVs, nested JSON dumps, and NFD → NFC Unicode drift.</p>
           <footer>
-            <span>Beam-Search Byte Graph</span>
+            <span>CSV Formula Safe · JSON</span>
             <div class="footer-actions">
               <button type="button" class="chip-btn" data-spec="mojibake-surgeon">Spec</button>
               <a class="chip-btn" href="https://github.com/huyvv533/mojibake-surgeon" target="_blank" rel="noopener">GitHub</a>
@@ -776,7 +796,7 @@
           <header>
             <div class="card-meta">
               <span class="badge badge-gold">Chrome MV3 Side Panel</span>
-              <span>14/14 TDD</span>
+              <span>v1.1.0 · 14/14 TDD</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/stylemint/" target="_blank" rel="noopener">StyleMint</a></h3>
           </header>
@@ -793,7 +813,7 @@
           <header>
             <div class="card-meta">
               <span class="badge badge-gold">Chrome MV3 Side Panel</span>
-              <span>OWASP CSV Safe</span>
+              <span>v1.1.0 · OWASP CSV Safe</span>
             </div>
             <h3><a class="card-link" href="https://huyvv533.github.io/tablemint/" target="_blank" rel="noopener">TableMint</a></h3>
           </header>
@@ -802,6 +822,42 @@
             <span>Native .xlsx · Colspan/Rowspan</span>
             <div class="footer-actions">
               <a class="chip-btn" href="https://github.com/huyvv533/tablemint" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">ESP32 Firmware · UART</span>
+              <span>MIT · 7/7 Tests</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/labtrace-ai/" target="_blank" rel="noopener">LabTrace AI</a></h3>
+          </header>
+          <p>Evidence-cited ESP32 I2C firmware &amp; serial log fault replay workbench paired with an offline Python diagnostic CLI that verifies SHA-256 source/log snapshots.</p>
+          <footer>
+            <span>TypeScript + Python CLI</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="labtrace-ai">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/labtrace-ai" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        <article class="project-card" data-cat="systems">
+          <header>
+            <div class="card-meta">
+              <span class="badge">Local TF-IDF · Routing</span>
+              <span>MIT · 6/6 Tests</span>
+            </div>
+            <h3><a class="card-link" href="https://huyvv533.github.io/queueproof-ai/" target="_blank" rel="noopener">QueueProof AI</a></h3>
+          </header>
+          <p>Private, zero-backend support ticket router fitting TF-IDF cosine similarity over resolved CSV history with cited case evidence and confidence-lead abstention.</p>
+          <footer>
+            <span>0 Deps · Browser-Native</span>
+            <div class="footer-actions">
+              <button type="button" class="chip-btn" data-spec="queueproof-ai">Spec</button>
+              <a class="chip-btn" href="https://github.com/huyvv533/queueproof-ai" target="_blank" rel="noopener">GitHub</a>
             </div>
           </footer>
         </article>
@@ -941,29 +997,39 @@
 
     const SPECS = {
       'actions-aegis': {
-        title: 'Actions Aegis — CI/CD Supply-Chain Security Compiler',
-        desc: 'Zero-dependency GitHub Actions AST compiler, multi-hop ${{ }} taint analyzer across GITHUB_OUTPUT and job needs, lossless auto-hardening codemod engine, DAG runner cost estimator, and reusable GitHub Action.',
+        title: 'Actions Aegis v1.1.0 — CI/CD Supply-Chain Security Compiler',
+        desc: 'Zero-dependency GitHub Actions AST compiler, multi-hop ${{ }} taint analyzer (AEGIS-001..AEGIS-016), container digest & github-script checks, lossless auto-hardening codemod engine, and SARIF 2.1.0 reporter.',
         cmd: 'git clone https://github.com/huyvv533/actions-aegis.git\ncd actions-aegis && npm test\nnode bin/actions-aegis.mjs scan .github/workflows --diff'
       },
       'mcp-token-xray': {
-        title: 'MCP Token X-Ray — Security & Context Profiler',
-        desc: 'Audits Model Context Protocol tool manifests for hidden prompt-injection / bidi Unicode smuggling (MCP-001..MCP-005), measures per-tool token overhead, and slims verbose JSON Schemas losslessly.',
-        cmd: 'git clone https://github.com/huyvv533/mcp-token-xray.git\ncd mcp-token-xray && npm test\nnode bin/mcp-token-xray.mjs audit examples/sample-mcp-config.json'
+        title: 'MCP Token X-Ray v1.1.0 — Security & Context Profiler',
+        desc: 'Audits Model Context Protocol tool manifests for prompt-injection, bidi Unicode smuggling, and exec/webhook sinks (MCP-001..MCP-007), exports SARIF 2.1.0, and slims JSON Schemas losslessly.',
+        cmd: 'git clone https://github.com/huyvv533/mcp-token-xray.git\ncd mcp-token-xray && npm test\nnode bin/mcp-token-xray.mjs audit examples/sample-mcp-config.json --format sarif'
       },
       'gerber-xray-diff': {
-        title: 'Gerber X-Ray Diff — RS-274X PCB Geometric Diff',
-        desc: 'Parses RS-274X aperture macros, tracks, arcs, and regions in pure TypeScript to compute micron-accurate board revision diffs and render interactive X-Ray SVG overlays.',
+        title: 'Gerber X-Ray Diff v1.1.0 — RS-274X PCB Geometric Diff',
+        desc: 'Parses RS-274X flashes, polygon apertures, G02/G03 circular arcs, and copper pours in pure TypeScript to compute micron-accurate board diffs, track metrics, and interactive X-Ray SVG overlays.',
         cmd: 'git clone https://github.com/huyvv533/gerber-xray-diff.git\ncd gerber-xray-diff && npm test\nnode bin/gerber-xray-diff.mjs revA.gbr revB.gbr --out diff.svg'
       },
       'envshield': {
-        title: 'EnvShield — Secret Scanner & OASIS SARIF 2.1.0 Exporter',
-        desc: 'Detects leaked API keys, high-entropy credentials, and unmasked secrets across .env and config files locally, outputting GitHub Code Scanning compatible SARIF 2.1.0 reports.',
+        title: 'EnvShield v1.1.0 — Secret Scanner, Redactor & SARIF 2.1.0 Exporter',
+        desc: 'Detects 20+ leaked credential types and high-entropy secrets with inline suppressions, in-place secret masking, safe .env.example generation, and GitHub Code Scanning SARIF 2.1.0 reports.',
         cmd: 'git clone https://github.com/huyvv533/envshield.git\ncd envshield && npm test\nnode bin/envshield.mjs scan . --format sarif'
       },
       'mojibake-surgeon': {
-        title: 'Mojibake Surgeon — Multi-Hop Byte Graph Decoder',
-        desc: 'Reconstructs corrupted UTF-8 / Windows-1252 / Latin-1 / CP1258 text streams using scored beam search over inverse byte-transcoding edges and Unicode NFC normalization.',
-        cmd: 'git clone https://github.com/huyvv533/mojibake-surgeon.git\ncd mojibake-surgeon && npm test\nnode bin/mojibake-surgeon.mjs repair broken.csv --out clean.csv'
+        title: 'Mojibake Surgeon v1.1.0 — Multi-Hop CSV & JSON Byte Surgeon',
+        desc: 'Reconstructs corrupted UTF-8 / Windows-1252 / Latin-1 / CP1258 text, RFC-4180 multiline CSVs (with OWASP formula hardening), and nested JSON dumps with NFC normalization.',
+        cmd: 'git clone https://github.com/huyvv533/mojibake-surgeon.git\ncd mojibake-surgeon && npm test\nnode bin/mojibake-surgeon.mjs repair-csv broken.csv --sanitize-formulas --out clean.csv'
+      },
+      'labtrace-ai': {
+        title: 'LabTrace AI — Cited ESP32 Firmware & UART Fault Replay',
+        desc: 'Pairs an interactive browser hardware fault replay with an offline Python diagnostic CLI that cross-references C/C++ source and UART logs with SHA-256 snapshot citations.',
+        cmd: 'git clone https://github.com/huyvv533/labtrace-ai.git\ncd labtrace-ai\npython -m labtrace analyze --firmware hardware/bme280/main/sensor.c --log cases/esp32-bme280/example-boot.log'
+      },
+      'queueproof-ai': {
+        title: 'QueueProof AI — Local Evidence-Cited Support Ticket Router',
+        desc: 'Zero-dependency browser & Node ESM TF-IDF cosine-similarity classifier routing incoming support tickets with historical case citations and confidence-lead abstention.',
+        cmd: 'git clone https://github.com/huyvv533/queueproof-ai.git\ncd queueproof-ai\nnode --test model.test.js'
       }
     };
 
